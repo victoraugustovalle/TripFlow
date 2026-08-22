@@ -6,6 +6,21 @@ Projeto de portfólio focado em backend: o objetivo não é só ter endpoints, �
 
 Além do CRUD básico, o TripFlow tem uma camada de produto que conecta os módulos entre si: uma timeline de atividades, fechamento social de dívidas ("marcar como pago" → confirmação), um indicador de prontidão da viagem que cruza roteiro/reservas/documentos/checklist, notificações configuráveis por tipo e presença em tempo real (quem mais está com a viagem aberta agora). Ver a seção [Produto](#produto) mais abaixo.
 
+## Screenshots
+
+<table>
+<tr>
+<td width="33%"><img src="docs/screenshot-login.png" width="100%"><br><sub><b>Login</b> — organizar a viagem em grupo sem perder o controle</sub></td>
+<td width="33%"><img src="docs/screenshot-viagens.png" width="100%"><br><sub><b>Suas viagens</b> — diário de viagens e cards com status (planejando, em andamento, concluída)</sub></td>
+<td width="33%"><img src="docs/screenshot-gastos.png" width="100%"><br><sub><b>Gastos</b> — orçamento por categoria e "quem deve pra quem", calculado pelo <code>SettlementCalculator</code></sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/screenshot-mapa.png" width="100%"><br><sub><b>Mapa do dia</b> — roteiro geocodificado com rota entre os pontos (Nominatim + Leaflet)</sub></td>
+<td width="33%"><img src="docs/screenshot-participantes.png" width="100%"><br><sub><b>Participantes</b> — autorização por papel em cada viagem (Dono/Editor/Visualizador)</sub></td>
+<td width="33%"></td>
+</tr>
+</table>
+
 ## Stack
 
 - **.NET 10** — ASP.NET Core Web API (controllers)
