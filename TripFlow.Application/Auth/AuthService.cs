@@ -344,5 +344,28 @@ public class AuthService
         }
     }
 
+    public async Task<ServiceResult<UserDto>> UpdateProfileAsync(Guid userId, UpdateProfileRequest request, CancellationToken ct = default)
+    {
+        var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+        if (user is null)
+            return ServiceResult<UserDto>.Failure(ServiceErrorType.NotFound, "Usuario nao encontrado.");
+
+        var name = request.Name.Trim();
+        user.Name = name;
+
+        // TripParticipant.DisplayName e so um snapshot do nome no momento do convite/aceite
+        // (existingUser pode nem existir ainda quando o convite e criado) - nao uma foto
+        // historica deliberada como o ExpenseSplit. Sem esse update em cascata, renomear a
+        // conta nao mudaria nada nas telas onde o nome de fato aparece (atividade, participantes,
+        // pago por).
+        var participations = await _db.TripParticipants.Where(p => p.UserId == userId).ToListAsync(ct);
+        foreach (var participant in participations)
+            participant.DisplayName = name;
+
+        await _db.SaveChangesAsync(ct);
+
+        return ServiceResult<UserDto>.Success(ToDto(user));
+    }
+
     private static UserDto ToDto(User user) => new(user.Id, user.Name, user.Email, user.GlobalRole, user.EmailConfirmed, user.TwoFactorEnabled);
 }

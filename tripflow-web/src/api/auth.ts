@@ -40,3 +40,7 @@ export function enableTwoFactor(code: string) {
 export function disableTwoFactor(password: string, code: string) {
   return apiFetch<void>("/api/auth/2fa/disable", { method: "POST", body: { password, code } });
 }
+
+export function updateProfile(name: string) {
+  return apiFetch<UserDto>("/api/me/profile", { method: "PUT", body: { name } });
+}
